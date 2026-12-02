@@ -30,6 +30,8 @@ Python 3.9–3.11 (TensorFlow 2.13.1), Node.js 20+ and npm, 4 GB RAM minimum (8 
 
 See [docs/architecture.mmd](docs/architecture.mmd).
 
+The model concepts and implementation are explained in [DNN Topics](docs/dnn_topics.md).
+
 ## Dataset and provenance
 The CSV is a small hand-curated educational catalogue assembled for this project from general destination knowledge. Cost ranges, durations, seasons, descriptions, and crowd levels are approximate illustrative values, not sourced live quotations. It does not contain personal information. See [docs/dataset_documentation.md](docs/dataset_documentation.md). Validate every price, permit, season, and accessibility detail before relying on it.
 
@@ -55,7 +57,7 @@ Base URL: `http://localhost:8000`
 Interactive API docs are available at `/docs` when the backend is running.
 
 ## Frontend features
-Responsive landing page, five-step preference form, input validation and progress, preference-aware scorecards, destination detail modal, budget snapshot, compare selection, search, and saved places in browser local storage. The UI states that training labels are synthetic. Remote destination photography is decorative.
+Responsive landing page, five-step preference form, input validation and progress, preference-aware scorecards, destination detail modal, budget snapshot, compare selection, search, and saved places in browser local storage. The home page also includes a DNN explainer covering the network architecture, training, loss, regularization, and score limitations. The UI states that training labels are synthetic. Remote destination photography is decorative.
 
 ## Installation
 Use Python 3.9–3.11. From the project root:
