@@ -1,5 +1,6 @@
 """Feature encoding and Keras inference for Trip Decider."""
 from pathlib import Path
+from functools import lru_cache
 import json
 import numpy as np
 import pandas as pd
@@ -58,10 +59,15 @@ def score_label(user, dest):
     return float(np.clip(.32*type_score + .25*activity_score + .18*costfit + .12*duration + .08*weather + .05*month, .02, .98))
 
 
+@lru_cache(maxsize=2)
+def _load_model(model_path):
+    import tensorflow as tf
+    return tf.keras.models.load_model(model_path, compile=False)
+
+
 def load_model():
     if not MODEL.exists(): raise FileNotFoundError(f'Model artifact missing: {MODEL}. Run python scripts/train_model.py')
-    import tensorflow as tf
-    return tf.keras.models.load_model(MODEL, compile=False)
+    return _load_model(str(MODEL.resolve()))
 
 
 def explain(user, d):

@@ -103,6 +103,12 @@ Open `Trip Decider.code-workspace` in VS Code. Choose **Terminal → Run Task �
 
 The **Trip Decider: Train Model** and **Trip Decider: Backend Tests** tasks also bootstrap the Python environment when needed. The workspace file selects `.venv/bin/python` for editor features after the first backend task creates it.
 
+## Deploy on Render
+
+The root `render.yaml` defines a Python API web service and a static React frontend. Push the repository to GitHub, open the Render Dashboard, choose **New → Blueprint**, connect `MilesMorales-devx/trip-decider`, select the `main` branch, and deploy the Blueprint. Render then builds and deploys both services. The API is pinned to Python 3.11.11 for TensorFlow 2.13.1, and CORS is configured for the frontend service URL.
+
+The Blueprint uses Render's free plan for a demo. Free web services spin down after 15 minutes without traffic, so the first request after idle can take around a minute. TensorFlow may also need more memory than the free API instance provides; if the service restarts or reports an out-of-memory error, the API service will need a larger plan. See [Render's free service limits](https://render.com/docs/free).
+
 ## Testing
 From the project root with backend dependencies installed:
 

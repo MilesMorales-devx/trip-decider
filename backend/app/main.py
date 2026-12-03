@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import List, Optional
+import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -7,7 +8,9 @@ from .engine import destinations, encode, load_model, explain
 import numpy as np
 
 app=FastAPI(title='Trip Decider API',version='1.0.0',description='DNN powered Indian destination recommendations')
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],allow_methods=['*'],allow_headers=['*'])
+allowed_origins=['http://localhost:5173','http://127.0.0.1:5173']
+allowed_origins += [origin.strip() for origin in os.getenv('CORS_ORIGINS','').split(',') if origin.strip()]
+app.add_middleware(CORSMiddleware,allow_origins=allowed_origins,allow_methods=['*'],allow_headers=['*'])
 class Preferences(BaseModel):
     starting_city:str=Field(min_length=2,max_length=80)
     budget:int=Field(ge=1000,le=500000)
